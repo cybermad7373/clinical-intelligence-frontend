@@ -1,10 +1,10 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { AppShell } from '@/components/layout/AppShell';
-import { AboutPage } from '@/pages/AboutPage';
-import { AssistantPage } from '@/pages/AssistantPage';
-import { HomePage } from '@/pages/HomePage';
-import { SearchPage } from '@/pages/SearchPage';
+import { AssistantPage } from '@/features/assistant/AssistantPage';
+import { SearchPage } from '@/features/literature/SearchPage';
+import { AboutPage } from '@/features/workspace/AboutPage';
+import { HomePage } from '@/features/workspace/HomePage';
 
 const queryClient = new QueryClient({
   defaultOptions: {

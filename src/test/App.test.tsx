@@ -1,7 +1,7 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
-import { App } from '@/App';
-import { NotReported } from '@/components/honesty/NotReported';
+import { App } from '@/app/App';
+import { NotReported } from '@/components/common/NotReported';
 
 describe('CIP Frontend Shell', () => {
   it('renders home page with navigation links', () => {

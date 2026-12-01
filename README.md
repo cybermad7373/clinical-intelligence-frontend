@@ -2,6 +2,36 @@
 
 React 18 + TypeScript + Vite UI for the Clinical Intelligence Platform (CIP).
 
+## Project Structure
+
+```text
+clinical-intelligence-frontend/
+├── public/
+├── src/
+│   ├── app/
+│   │   └── App.tsx
+│   ├── components/
+│   │   ├── layout/
+│   │   ├── chat/
+│   │   ├── citations/
+│   │   ├── papers/
+│   │   └── common/
+│   ├── features/
+│   │   ├── assistant/
+│   │   ├── literature/
+│   │   └── workspace/
+│   ├── services/
+│   │   └── api/
+│   ├── hooks/
+│   ├── styles/
+│   └── utils/
+├── package.json
+├── vite.config.ts
+└── README.md
+```
+
+> Platform-wide documentation (`BRD.md`, `TRD.md`, `ARCHITECTURE.md`) lives in the root `CIP/docs/` directory.
+
 ## Local Development
 
 ```bash

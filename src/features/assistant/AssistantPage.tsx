@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import * as Tabs from '@radix-ui/react-tabs';
 import { Send } from 'lucide-react';
-import { HonestyBadge } from '@/components/honesty/HonestyBadge';
+import { HonestyBadge } from '@/components/common/HonestyBadge';
 
 const PIPELINE_STAGES = ['Understand', 'Plan', 'Retrieve', 'Verify', 'Write'] as const;
 

@@ -1,6 +1,6 @@
 import { NavLink } from 'react-router-dom';
 import { BookOpen, Home, Info, MessageSquareText, Moon, ShieldCheck, Sun } from 'lucide-react';
-import { useAppStore, type ScopeMode } from '@/store/useAppStore';
+import { useAppStore, type ScopeMode } from '@/features/workspace/useAppStore';
 
 const NAV_ITEMS = [
   { to: '/', label: 'Home', icon: Home },

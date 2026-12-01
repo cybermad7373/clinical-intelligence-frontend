@@ -1,11 +1,8 @@
 import { useState } from 'react';
 import { Filter, Search } from 'lucide-react';
-import { HonestyBadge } from '@/components/honesty/HonestyBadge';
-import { NotReported } from '@/components/honesty/NotReported';
-import {
-  PublicationDrawer,
-  type PublicationRecord,
-} from '@/components/publication/PublicationDrawer';
+import { HonestyBadge } from '@/components/common/HonestyBadge';
+import { NotReported } from '@/components/common/NotReported';
+import { PublicationDrawer, type PublicationRecord } from '@/components/papers/PublicationDrawer';
 
 const SAMPLE_PUBLICATIONS: PublicationRecord[] = [
   {

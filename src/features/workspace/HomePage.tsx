@@ -1,8 +1,8 @@
 import { Link } from 'react-router-dom';
 import { Activity, ArrowRight, BookOpen, MessageSquareText, Server } from 'lucide-react';
-import { getApiBaseUrl } from '@/api/client';
-import { HonestyBadge } from '@/components/honesty/HonestyBadge';
-import { useAppStore } from '@/store/useAppStore';
+import { getApiBaseUrl } from '@/services/api/client';
+import { HonestyBadge } from '@/components/common/HonestyBadge';
+import { useAppStore } from '@/features/workspace/useAppStore';
 
 export function HomePage() {
   const scope = useAppStore((s) => s.scope);

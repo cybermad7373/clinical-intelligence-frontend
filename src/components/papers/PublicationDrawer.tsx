@@ -1,7 +1,7 @@
 import * as Dialog from '@radix-ui/react-dialog';
 import { ExternalLink, X } from 'lucide-react';
-import { HonestyBadge } from '@/components/honesty/HonestyBadge';
-import { NotReported } from '@/components/honesty/NotReported';
+import { HonestyBadge } from '@/components/common/HonestyBadge';
+import { NotReported } from '@/components/common/NotReported';
 
 export interface PublicationRecord {
   pmid: string;
