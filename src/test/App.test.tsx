@@ -1,7 +1,15 @@
 import { fireEvent, render, screen } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { App } from '@/app/App';
 import { NotReported } from '@/components/common/NotReported';
+
+beforeEach(() => {
+  vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new Error('Backend offline in tests')));
+});
+
+afterEach(() => {
+  vi.unstubAllGlobals();
+});
 
 describe('CIP Frontend Shell', () => {
   it('renders home page with navigation links', () => {
