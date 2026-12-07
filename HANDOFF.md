@@ -1,31 +1,32 @@
 # HANDOFF.md - clinical-intelligence-frontend
 
-Last updated: 2026-12-04
+Last updated: 2026-12-07
 Owner: Ruthravarshan
-Next session: finish S0 sign-off, then FE-1.1 and FE-1.2
+Next session: review/merge the S1–S3 PR, then FE-1.3 OpenAPI sign-off and real API wiring
 
 ## Where we are
 
-- `dev` has a working React 18 + TS + Vite app with CI.
-- Pages: Home, Search, Assistant, About. Publication drawer and missing-field
-  fallback are implemented.
-- Search and Assistant use static sample data; nothing is wired to the backend.
-- The API client supports `VITE_API_BASE_URL` and 5-second cold-start detection.
-- The generated OpenAPI client is still a placeholder.
-- CI runs lint, format check, typecheck, tests and build.
-- An unmerged branch, `feat/fe-1.2-backend-health-status`, adds a backend health
-  status widget with cold-start handling (`aecc377`). It is not on `dev` yet.
+- Branch `feat/fe-s1-s3-frontend-core` holds the S1–S3 frontend core in one PR.
+- S1: app shell (theme, scope, density, command palette, 404), API client with
+  `VITE_API_BASE_URL` and 5-second cold-start detection, Home health widget.
+- S2: Literature search with filters/paging and empty/error/partial states,
+  publication detail drawer with provenance and `Not reported` fallbacks, and an
+  MSW mock layer for the agreed envelope contract.
+- S3: Assistant SSE stream (stage bar, tokens, citations, trace, artifacts,
+  partial banner, approval-required, retry-failed-source, cancel) and clickable
+  `[ref:PMID]` chips that open the publication drawer.
+- All internal requests go through `useQuery`/`apiFetch`/`sseClient`; MSW is
+  enabled in dev only when `VITE_ENABLE_MOCKS=true`.
+- Checks green: lint, format, typecheck, 22 Vitest tests, production build.
 
 ## What to do next
 
-1. Update the tracker: FE-0.1 and FE-0.3 are effectively done; FE-0.2 needs the
-   UI kit review.
-2. FE-1.1: finish the shell and document the design tokens and density modes.
-3. FE-1.2: review the existing `feat/fe-1.2-backend-health-status` branch
-   (`aecc377`) instead of starting over. Verify the health call uses `apiFetch`,
-   the cold-start state and test are present, then open the PR and merge.
-4. FE-1.3: review and sign off the backend OpenAPI draft with Gopikasri.
-5. Add MSW for deterministic UI work once the first endpoint contract is agreed.
+1. Review and merge the S1–S3 PR; update tracker rows for FE-1.1, FE-1.2,
+   FE-2.1–2.3 and FE-3.1–3.3.
+2. FE-1.3: sign off the backend OpenAPI draft with Gopikasri and generate the
+   client into `src/services/api/generated/`.
+3. Wire Search and Assistant to the real backend; keep MSW behind the env flag.
+4. Add Playwright + axe (FE-4.2) once the live flow stabilises.
 
 ## Commands
 
