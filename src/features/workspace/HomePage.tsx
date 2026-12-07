@@ -9,11 +9,11 @@ export function HomePage() {
 
   return (
     <div className="space-y-6">
-      <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+      <section className="cip-card-pad rounded-xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
             <p className="text-xs font-semibold uppercase tracking-wider text-clinical-700 dark:text-clinical-100">
-              Stage S1 · Walking Skeleton
+              PubMed Vertical Slice · S1–S3 Frontend
             </p>
             <h1 className="mt-1 text-2xl font-semibold tracking-tight text-slate-900 dark:text-slate-100">
               Clinical Intelligence Platform
@@ -45,10 +45,10 @@ export function HomePage() {
             />
           </div>
           <p className="mt-2 text-sm font-semibold text-slate-900 dark:text-slate-100">
-            Search PubMed Wireframe
+            PubMed Literature Search
           </p>
           <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-            Query filters, result list, and publication detail drawer.
+            Date-range &amp; publication-type filters, paging, and provenance detail drawer.
           </p>
         </Link>
 
@@ -67,10 +67,10 @@ export function HomePage() {
             />
           </div>
           <p className="mt-2 text-sm font-semibold text-slate-900 dark:text-slate-100">
-            AI Assistant Wireframe
+            Citation-Locked AI Assistant
           </p>
           <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-            Stage bar, citation-locked stream, and right evidence rail.
+            Real-time SSE stage bar, clickable [ref:PMID] chips, trace panel, and evidence rail.
           </p>
         </Link>
       </section>

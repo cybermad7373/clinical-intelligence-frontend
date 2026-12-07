@@ -1,17 +1,45 @@
+import type {
+  HealthResponse,
+  LiteratureSearchParams,
+  LiteratureSearchResponse,
+  ProblemDetails,
+  PublicationDetailResponse,
+} from '@/services/api/types';
+
+export type {
+  ArtifactPayload,
+  AssistantSseEvent,
+  CitationRef,
+  Derivation,
+  HealthResponse,
+  LiteratureSearchParams,
+  LiteratureSearchResponse,
+  LiteratureSearchResultData,
+  PipelineStage,
+  ProblemDetails,
+  Provenance,
+  PublicationDetailResponse,
+  PublicationRecord,
+  SseApprovalRequiredEvent,
+  SseArtifactEvent,
+  SseCitationEvent,
+  SseDoneEvent,
+  SseErrorEvent,
+  SsePlanEvent,
+  SsePlanStep,
+  SseStageEvent,
+  SseTokenEvent,
+  SseTraceEvent,
+  SseUsageEvent,
+  SseWarningEvent,
+  ToolEnvelope,
+  ToolWarning,
+} from '@/services/api/types';
+
 const API_BASE_URL = normalizeBaseUrl(import.meta.env.VITE_API_BASE_URL || 'http://localhost:8000');
 
 function normalizeBaseUrl(baseUrl: string): string {
   return baseUrl.replace(/\/+$/, '');
-}
-
-export interface ProblemDetails {
-  type?: string;
-  title?: string;
-  status?: number;
-  detail?: string;
-  instance?: string;
-  trace_id?: string;
-  [key: string]: unknown;
 }
 
 /**
@@ -29,14 +57,6 @@ export class ApiError extends Error {
   }
 }
 
-export interface HealthResponse {
-  status: 'ok' | 'degraded' | 'unavailable';
-  service: string;
-  version?: string;
-  mcp?: Record<string, string>;
-  checked_at?: string;
-}
-
 export interface ApiCallOptions extends RequestInit {
   onColdStart?: () => void;
   coldStartThresholdMs?: number;
@@ -48,7 +68,7 @@ export interface HealthCallOptions {
   coldStartThresholdMs?: number;
 }
 
-async function parseProblemDetails(response: Response): Promise<ProblemDetails | undefined> {
+export async function parseProblemDetails(response: Response): Promise<ProblemDetails | undefined> {
   try {
     const contentType = response.headers.get('content-type') ?? '';
     if (!contentType.includes('json')) {
@@ -108,6 +128,45 @@ export async function getHealth(options: HealthCallOptions = {}): Promise<Health
     onColdStart: options.onColdStart,
     coldStartThresholdMs: options.coldStartThresholdMs,
   });
+}
+
+export async function searchLiterature(
+  params: LiteratureSearchParams,
+  options: HealthCallOptions = {}
+): Promise<LiteratureSearchResponse> {
+  const searchParams = new URLSearchParams();
+  if (params.q.trim()) searchParams.set('q', params.q.trim());
+  if (params.fromYear?.trim()) searchParams.set('from_year', params.fromYear.trim());
+  if (params.toYear?.trim()) searchParams.set('to_year', params.toYear.trim());
+  if (params.pubType && params.pubType !== 'All') searchParams.set('pub_type', params.pubType);
+  if (params.page !== undefined) searchParams.set('page', String(params.page));
+  if (params.pageSize !== undefined) searchParams.set('page_size', String(params.pageSize));
+  if (params.cursor) searchParams.set('cursor', params.cursor);
+
+  const query = searchParams.toString();
+  const path = query ? `/api/v1/explore/literature?${query}` : '/api/v1/explore/literature';
+
+  return apiFetch<LiteratureSearchResponse>(path, {
+    method: 'GET',
+    signal: options.signal,
+    onColdStart: options.onColdStart,
+    coldStartThresholdMs: options.coldStartThresholdMs,
+  });
+}
+
+export async function getPublication(
+  pmid: string,
+  options: HealthCallOptions = {}
+): Promise<PublicationDetailResponse> {
+  return apiFetch<PublicationDetailResponse>(
+    `/api/v1/explore/literature/${encodeURIComponent(pmid)}`,
+    {
+      method: 'GET',
+      signal: options.signal,
+      onColdStart: options.onColdStart,
+      coldStartThresholdMs: options.coldStartThresholdMs,
+    }
+  );
 }
 
 export function getApiBaseUrl(): string {

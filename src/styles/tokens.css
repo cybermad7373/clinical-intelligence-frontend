@@ -1,0 +1,47 @@
+:root {
+  --cip-bg-canvas: #f8fafc;
+  --cip-bg-surface: #ffffff;
+  --cip-bg-muted: #f1f5f9;
+  --cip-border-subtle: #e2e8f0;
+  --cip-text-primary: #0f172a;
+  --cip-text-secondary: #475569;
+  --cip-accent-600: #0d9488;
+  --cip-accent-700: #0f766e;
+
+  --cip-space-card: 1.25rem;
+  --cip-space-gap: 1rem;
+  --cip-row-py: 0.625rem;
+  --cip-font-body: 0.875rem;
+}
+
+.dark {
+  --cip-bg-canvas: #020617;
+  --cip-bg-surface: #0f172a;
+  --cip-bg-muted: #1e293b;
+  --cip-border-subtle: #1e293b;
+  --cip-text-primary: #f1f5f9;
+  --cip-text-secondary: #94a3b8;
+  --cip-accent-600: #14b8a6;
+  --cip-accent-700: #ccfbf1;
+}
+
+[data-density='compact'] {
+  --cip-space-card: 0.75rem;
+  --cip-space-gap: 0.625rem;
+  --cip-row-py: 0.375rem;
+  --cip-font-body: 0.8125rem;
+}
+
+[data-density='comfortable'] {
+  --cip-space-card: 1.25rem;
+  --cip-space-gap: 1rem;
+  --cip-row-py: 0.625rem;
+  --cip-font-body: 0.875rem;
+}
+
+[data-density='spacious'] {
+  --cip-space-card: 1.75rem;
+  --cip-space-gap: 1.5rem;
+  --cip-row-py: 0.875rem;
+  --cip-font-body: 0.9375rem;
+}
