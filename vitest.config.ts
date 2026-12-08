@@ -11,7 +11,7 @@ export default defineConfig({
   },
   test: {
     globals: true,
-    environment: 'jsdom',
+    environment: './src/test/jsdomSignalEnvironment.ts',
     setupFiles: ['./src/test/setup.ts'],
     css: true,
   },

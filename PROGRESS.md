@@ -1,20 +1,20 @@
 # PROGRESS.md - clinical-intelligence-frontend
 
-Last updated: 2026-12-04
+Last updated: 2026-12-07
 Owner: Ruthravarshan
 Task source of truth: `../clinical-intelligence-project-tracker/data/tasks.json`
 
 ## Snapshot
 
-| Item             | State                                                              |
-| ---------------- | ------------------------------------------------------------------ |
-| Branch           | `dev`; `feat/fe-1.2-backend-health-status` has unmerged work       |
-| Last merge       | PR #1, "Frontend structure" (`63c5e65`)                            |
-| In progress      | FE-1.2 backend health status widget (`aecc377`, not merged)        |
-| Runnable app     | Yes, `npm run dev`                                                 |
-| Wired to backend | No; sample data on Search and Assistant; health status branch only |
-| CI               | Yes: lint, format, typecheck, test, build                          |
-| Tests            | Vitest + React Testing Library (3 tests)                           |
+| Item             | State                                                                 |
+| ---------------- | --------------------------------------------------------------------- |
+| Branch           | `feat/fe-s1-s3-frontend-core` (single S1–S3 PR, pending merge)        |
+| Last merge       | PR #1, "Frontend structure" (`63c5e65`)                               |
+| In progress      | S1–S3 frontend core complete against MSW contract mocks; awaiting PR  |
+| Runnable app     | Yes, `npm run dev` (`VITE_ENABLE_MOCKS=true` for fixtures)            |
+| Wired to backend | Contract-complete against MSW mocks; real backend calls still pending |
+| CI               | Yes: lint, format, typecheck, test, build                             |
+| Tests            | Vitest + React Testing Library (22 tests across 6 files)              |
 
 ## S0 tasks
 
@@ -29,34 +29,35 @@ actual end dates before the next stage review.
 
 ## What exists
 
-- App shell with sidebar, header, theme, scope and density controls.
+- App shell with sidebar, header, theme, scope and density controls; command
+  palette (⌘K), mobile navigation, skip link and 404 route.
 - Routes: `/` Home, `/search` Literature Search, `/assistant` Assistant,
-  `/about` About.
-- Publication detail drawer with provenance-style metadata and `Not reported`
-  fallbacks.
-- `NotReported` and `HonestyBadge` primitives.
-- API client with `VITE_API_BASE_URL` and 5-second cold-start detection.
-- Zustand store for local UI state.
-- Tailwind configuration and base styles.
-- Vitest tests for the shell, drawer and missing-field fallback.
-- Unmerged `feat/fe-1.2-backend-health-status` branch: backend health status
-  widget with cold-start handling (`aecc377`).
+  `/about` About; legacy `/app/*` redirects.
+- S1: API client on `VITE_API_BASE_URL` with 5-second cold-start detection and
+  the Home health status widget.
+- S2: Literature search (query, year range, publication type, paging, empty and
+  error states), publication detail drawer with provenance and `Not reported`
+  fallbacks, and an MSW mock layer generated from the agreed envelope contract.
+- S3: Assistant SSE client and page (stage bar, token streaming, citation chips,
+  trace panel, artifact canvas, partial-source banner, approval-required state,
+  retry-failed-source, cancel), with `NotReported`/`HonestyBadge` primitives.
+- Zustand store for local UI state, design tokens and density-driven spacing.
+- Vitest tests covering shell, search, drawer, assistant SSE, partial/error
+  states and missing fields (22 tests).
 
-Not present yet: generated OpenAPI client, SSE hook, MSW mock layer, Playwright,
-axe, visual regression, i18n framework, ECharts, MapLibre.
+Not present yet: real backend wiring (awaiting BE-1.2 OpenAPI), generated
+OpenAPI client, Playwright, axe, visual regression, i18n framework, ECharts,
+MapLibre.
 
 ## Next
 
-1. FE-1.1: finish the app shell against the S1 route list; document the design
-   tokens and density behaviour.
-2. FE-1.2: review the existing `feat/fe-1.2-backend-health-status` branch,
-   verify the health call uses `apiFetch`, confirm the 5-second "Waking the
-   server" test, and merge it through a PR. Do not duplicate the work.
-3. FE-1.3: review and sign off the backend OpenAPI draft before client
-   generation.
-4. Add MSW for deterministic UI development when the first endpoint contract is
-   agreed.
-5. Add Playwright and axe after the first end-to-end flow stabilises.
+1. FE-1.3: review and sign off the backend OpenAPI draft with Gopikasri, then
+   replace the hand-written `src/services/api/types.ts` mirror with generated
+   types.
+2. Wire Search and Assistant to the real backend once BE-1.2 is deployed;
+   keep MSW behind `VITE_ENABLE_MOCKS` for deterministic UI work.
+3. FE-4.1/FE-4.2: deploy to Cloudflare Pages, then add Playwright + axe to CI.
+4. Update the tracker status for FE-1.1, FE-1.2, FE-2.1–2.3 and FE-3.1–3.3.
 
 ## Blockers and risks
 
