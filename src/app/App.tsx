@@ -1,5 +1,6 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { RouteMeta } from '@/app/RouteMeta';
 import { AppShell } from '@/components/layout/AppShell';
 import { AssistantPage } from '@/features/assistant/AssistantPage';
 import { SearchPage } from '@/features/literature/SearchPage';
@@ -20,6 +21,7 @@ export function App() {
   return (
     <QueryClientProvider client={queryClient}>
       <BrowserRouter>
+        <RouteMeta />
         <AppShell>
           <Routes>
             <Route path="/" element={<HomePage />} />
