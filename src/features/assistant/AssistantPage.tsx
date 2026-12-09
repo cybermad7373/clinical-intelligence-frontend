@@ -157,7 +157,7 @@ export function AssistantPage() {
                         {turn.status === 'partial' && <HonestyBadge variant="Stale" />}
                       </div>
                       {turn.traceId && (
-                        <span className="font-mono text-[11px] text-slate-400">
+                        <span className="font-mono text-[11px] text-slate-500 dark:text-slate-400">
                           trace {turn.traceId}
                         </span>
                       )}

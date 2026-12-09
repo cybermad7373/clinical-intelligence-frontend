@@ -174,7 +174,7 @@ export function CommandPalette() {
                       <Icon className="h-4 w-4 text-clinical-600" aria-hidden="true" />
                       <span>{action.label}</span>
                     </span>
-                    <span className="font-mono text-xs text-slate-400">
+                    <span className="font-mono text-xs text-slate-500 dark:text-slate-400">
                       {action.hint ?? action.group}
                     </span>
                   </button>

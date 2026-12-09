@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { ChevronLeft, ChevronRight, Filter, RotateCw, Search, X } from 'lucide-react';
 import { HonestyBadge } from '@/components/common/HonestyBadge';
+import { EmptyState } from '@/components/common/EmptyState';
 import { NotReported } from '@/components/common/NotReported';
 import { PartialSourceBanner } from '@/components/common/PartialSourceBanner';
 import { PublicationDrawer, type PublicationRecord } from '@/components/papers/PublicationDrawer';
@@ -187,7 +188,15 @@ export function SearchPage() {
       </form>
 
       {isPending && (
-        <div className="space-y-3" aria-live="polite" aria-label="Loading search results">
+        <div
+          className="space-y-3"
+          aria-live="polite"
+          aria-busy="true"
+          aria-label="Loading search results"
+        >
+          <p className="sr-only">
+            Searching PubMed for {applied.q ? `“${applied.q}”` : 'all records'}…
+          </p>
           {coldStart && (
             <div className="rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs text-amber-900 dark:border-amber-800 dark:bg-amber-950 dark:text-amber-200">
               Waking the server — free-tier cold start can take up to a minute.
@@ -275,21 +284,13 @@ export function SearchPage() {
             ))}
 
             {items.length === 0 && (
-              <li className="rounded-xl border border-dashed border-slate-300 p-8 text-center dark:border-slate-700">
-                <p className="text-sm font-medium text-slate-700 dark:text-slate-200">
-                  No publications match your current query or filters.
-                </p>
-                <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-                  Try broadening the date range, switching to All publication types, or searching by
-                  keyword.
-                </p>
-                <button
-                  type="button"
-                  onClick={handleResetFilters}
-                  className="mt-4 inline-flex items-center gap-1.5 rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"
-                >
-                  Reset all filters
-                </button>
+              <li>
+                <EmptyState
+                  title="No publications match your current query or filters."
+                  description="Try broadening the date range, switching to All publication types, or searching by keyword."
+                  actionLabel="Reset all filters"
+                  onAction={handleResetFilters}
+                />
               </li>
             )}
           </ul>

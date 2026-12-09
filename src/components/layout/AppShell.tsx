@@ -211,7 +211,7 @@ export function AppShell({ children }: AppShellProps) {
               <p>
                 Density: <span className="font-mono font-medium">{density}</span>
               </p>
-              <p className="mt-1.5 text-[11px] text-slate-400 dark:text-slate-500">
+              <p className="mt-1.5 text-[11px] text-slate-500 dark:text-slate-400">
                 Server enforces final tenant &amp; policy authorization.
               </p>
             </div>
