@@ -154,12 +154,12 @@ export function AppShell({ children }: AppShellProps) {
             <button
               type="button"
               onClick={() => setCommandPaletteOpen(true)}
-              aria-label="Open command palette"
+              aria-label="Open command palette: Commands ⌘K"
               className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs font-medium text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
             >
               <Command className="h-3.5 w-3.5" aria-hidden="true" />
-              <span className="hidden sm:inline">Commands</span>
-              <kbd className="hidden rounded bg-slate-100 px-1 py-0.5 font-mono text-[10px] text-slate-500 dark:bg-slate-800 dark:text-slate-400 md:inline">
+              <span className="hidden sm:inline">Commands</span>{' '}
+              <kbd className="hidden rounded bg-slate-100 px-1 py-0.5 font-mono text-[10px] text-slate-600 dark:bg-slate-800 dark:text-slate-400 md:inline">
                 ⌘K
               </kbd>
             </button>
