@@ -84,9 +84,21 @@ Current setup: Vitest + jsdom + React Testing Library, setup file
 `src/test/setup.ts`. The existing tests cover the shell, the publication drawer
 and the `NotReported` fallback.
 
+End-to-end and accessibility checks use Playwright + axe and live in `e2e/`:
+
+```powershell
+npx playwright install chromium
+npm run test:e2e
+npm run test:e2e:ui
+```
+
+Playwright starts Vite on port 5173 with `VITE_ENABLE_MOCKS=true`, so the specs
+run against the MSW contract fixtures and never touch a real backend. CI runs the
+same checks in `.github/workflows/e2e.yml` on every PR to `dev`/`main`.
+
 When adding a component test, cover loading, empty, error, partial and
-missing-field states. Playwright, axe and visual regression are planned but not
-installed; add them through a task, not as an unreviewed dependency.
+missing-field states. Visual regression is not installed yet; add it through a
+task, not as an unreviewed dependency.
 
 ## 7. Troubleshooting
 

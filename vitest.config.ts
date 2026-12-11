@@ -14,5 +14,6 @@ export default defineConfig({
     environment: './src/test/jsdomSignalEnvironment.ts',
     setupFiles: ['./src/test/setup.ts'],
     css: true,
+    exclude: ['e2e/**', 'node_modules/**', 'dist/**'],
   },
 });
