@@ -2,7 +2,7 @@
 
 Local setup and workflow for the frontend. Read `AGENTS.md` first.
 
-Last updated: 2026-12-04
+Last updated: 2026-12-09
 
 ## 1. Prerequisites
 
@@ -34,17 +34,17 @@ there.
 
 ## 3. Scripts
 
-| Purpose             | Command                                  |
-| ------------------- | ---------------------------------------- |
-| Dev server          | `npm run dev`                            |
-| Production build    | `npm run build` (`tsc -b && vite build`) |
-| Preview build       | `npm run preview`                        |
-| Lint                | `npm run lint`                           |
-| Format check        | `npm run format:check`                   |
-| Format              | `npm run format`                         |
-| Type-check          | `npm run typecheck`                      |
-| Tests               | `npm test`                               |
-| Tests in watch mode | `npm run test:watch`                     |
+| Purpose             | Command                                                                       |
+| ------------------- | ----------------------------------------------------------------------------- |
+| Dev server          | `npm run dev`                                                                 |
+| Production build    | `npm run build` (`tsc -b && vite build && node scripts/generate-headers.mjs`) |
+| Preview build       | `npm run preview`                                                             |
+| Lint                | `npm run lint`                                                                |
+| Format check        | `npm run format:check`                                                        |
+| Format              | `npm run format`                                                              |
+| Type-check          | `npm run typecheck`                                                           |
+| Tests               | `npm test`                                                                    |
+| Tests in watch mode | `npm run test:watch`                                                          |
 
 CI (`.github/workflows/ci.yml`) runs: install (`npm ci`), lint, format check,
 type-check, tests and build on push/PR to `dev` and `main`.
@@ -119,3 +119,35 @@ task, not as an unreviewed dependency.
 - Screenshot attached to the PR.
 - No secrets, no direct upstream calls, no fabricated live data.
 - Docs and tracker updated.
+
+## 9. Deployment (Cloudflare Pages)
+
+The frontend deploys to Cloudflare Pages as a static SPA (decision D16/ADR-05).
+`.github/workflows/deploy-pages.yml` builds `dist/` and uploads it with Wrangler;
+it is manual (`workflow_dispatch`) until the Pages project and credentials exist.
+
+One-time setup:
+
+1. Create the Pages project `cip-frontend` (Direct Upload, no Git integration).
+2. Add repository secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`.
+3. Add repository variable `VITE_API_BASE_URL` with the public backend origin.
+   This value is embedded in the browser bundle; never put a secret in it.
+4. Optionally protect the `production` environment with required reviewers.
+
+Run "Deploy Frontend to Cloudflare Pages" from Actions and pick the branch:
+`main` publishes production, any other branch creates a Pages preview. The
+deployed build always sets `VITE_ENABLE_MOCKS=false`.
+
+Deployment artefacts:
+
+- `public/_redirects` copies to `dist/_redirects` and provides the SPA fallback
+  (`/* /index.html 200`), so React Router routes survive a hard refresh.
+- `scripts/generate-headers.mjs` runs at the end of `npm run build` and writes
+  `dist/_headers`: `nosniff`, referrer policy, `DENY` framing, a restricted
+  permissions policy, immutable caching for `/assets/*`, and a CSP whose
+  `connect-src` is `'self'` plus the `VITE_API_BASE_URL` origin. When a new
+  browser-visible origin lands (for example the OIDC authority in FE-6.1), add it
+  to the generated CSP in the same PR.
+- `wrangler.toml` records the Pages project name and `dist` as the output dir for
+  local `npx wrangler pages deploy` runs. Treat it as the source of truth for the
+  project name.

@@ -1,0 +1,3 @@
+# Cloudflare Pages SPA fallback: let React Router own client-side routes.
+# Static assets in /assets are served first; everything else resolves to index.html.
+/*    /index.html   200
