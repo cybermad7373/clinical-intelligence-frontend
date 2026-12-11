@@ -6,6 +6,7 @@ export type DensityMode = 'compact' | 'comfortable' | 'spacious';
 
 const THEME_STORAGE_KEY = 'cip.theme';
 const DENSITY_STORAGE_KEY = 'cip.density';
+const SCOPE_STORAGE_KEY = 'cip.scope';
 
 function readInitialTheme(): ThemeMode {
   if (typeof window === 'undefined') return 'light';
@@ -34,6 +35,28 @@ function readInitialDensity(): DensityMode {
     // Ignore storage access restrictions
   }
   return 'comfortable';
+}
+
+function readInitialScope(): ScopeMode {
+  if (typeof window === 'undefined') return 'Open';
+  try {
+    const stored = window.localStorage.getItem(SCOPE_STORAGE_KEY);
+    if (stored === 'Open' || stored === 'Focused' || stored === 'Project') {
+      return stored;
+    }
+  } catch {
+    // Ignore storage access restrictions
+  }
+  return 'Open';
+}
+
+function persistScope(scope: ScopeMode): void {
+  if (typeof window === 'undefined') return;
+  try {
+    window.localStorage.setItem(SCOPE_STORAGE_KEY, scope);
+  } catch {
+    // Ignore storage access restrictions
+  }
 }
 
 function applyThemeToDocument(theme: ThemeMode): void {
@@ -79,12 +102,13 @@ interface AppState {
 
 const initialTheme = readInitialTheme();
 const initialDensity = readInitialDensity();
+const initialScope = readInitialScope();
 applyThemeToDocument(initialTheme);
 applyDensityToDocument(initialDensity);
 
 export const useAppStore = create<AppState>((set) => ({
   theme: initialTheme,
-  scope: 'Open',
+  scope: initialScope,
   density: initialDensity,
   sidebarOpen: true,
   commandPaletteOpen: false,
@@ -98,7 +122,10 @@ export const useAppStore = create<AppState>((set) => ({
     applyThemeToDocument(theme);
     set({ theme });
   },
-  setScope: (scope) => set({ scope }),
+  setScope: (scope) => {
+    persistScope(scope);
+    set({ scope });
+  },
   setDensity: (density) => {
     applyDensityToDocument(density);
     set({ density });
