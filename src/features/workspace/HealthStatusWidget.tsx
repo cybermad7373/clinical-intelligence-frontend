@@ -143,7 +143,7 @@ export function HealthStatusWidget() {
       )}
 
       {lastCheckedAt && (
-        <p className="mt-3 text-[11px] text-slate-400 dark:text-slate-500">
+        <p className="mt-3 text-[11px] text-slate-500 dark:text-slate-400">
           Last checked {lastCheckedAt.toLocaleTimeString()}
         </p>
       )}
