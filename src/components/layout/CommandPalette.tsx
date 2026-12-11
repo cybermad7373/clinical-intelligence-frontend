@@ -23,7 +23,11 @@ interface PaletteAction {
   run: () => void;
 }
 
-export function CommandPalette() {
+interface CommandPaletteProps {
+  returnFocusRef?: React.RefObject<HTMLButtonElement>;
+}
+
+export function CommandPalette({ returnFocusRef }: CommandPaletteProps) {
   const navigate = useNavigate();
   const { commandPaletteOpen, setCommandPaletteOpen, theme, toggleTheme, setScope, setDensity } =
     useAppStore();
@@ -158,6 +162,10 @@ export function CommandPalette() {
         <Dialog.Content
           aria-describedby="command-palette-description"
           onKeyDown={handleCommandNavigation}
+          onCloseAutoFocus={(event) => {
+            event.preventDefault();
+            returnFocusRef?.current?.focus();
+          }}
           className="fixed left-1/2 top-20 z-50 w-[calc(100%-2rem)] max-w-lg -translate-x-1/2 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-2xl dark:border-slate-800 dark:bg-slate-900"
         >
           <div className="flex items-center gap-2 border-b border-slate-200 px-4 py-3 dark:border-slate-800">

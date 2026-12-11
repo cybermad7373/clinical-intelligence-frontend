@@ -1,3 +1,4 @@
+import { useRef } from 'react';
 import { NavLink } from 'react-router-dom';
 import {
   BookOpen,
@@ -48,6 +49,7 @@ export function AppShell({ children }: AppShellProps) {
   } = useAppStore();
 
   const mocksEnabled = import.meta.env.VITE_ENABLE_MOCKS === 'true';
+  const commandTriggerRef = useRef<HTMLButtonElement>(null);
 
   return (
     <div
@@ -153,6 +155,7 @@ export function AppShell({ children }: AppShellProps) {
             </div>
 
             <button
+              ref={commandTriggerRef}
               type="button"
               onClick={() => setCommandPaletteOpen(true)}
               aria-label="Open command palette: Commands ⌘K"
@@ -263,7 +266,7 @@ export function AppShell({ children }: AppShellProps) {
         </main>
       </div>
 
-      <CommandPalette />
+      <CommandPalette returnFocusRef={commandTriggerRef} />
     </div>
   );
 }
