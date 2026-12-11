@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import * as Dialog from '@radix-ui/react-dialog';
 import { useNavigate } from 'react-router-dom';
 import {
@@ -28,6 +28,32 @@ export function CommandPalette() {
   const { commandPaletteOpen, setCommandPaletteOpen, theme, toggleTheme, setScope, setDensity } =
     useAppStore();
   const [query, setQuery] = useState('');
+  const listRef = useRef<HTMLUListElement>(null);
+
+  function handleCommandNavigation(event: React.KeyboardEvent<HTMLDivElement>) {
+    if (!['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(event.key)) return;
+
+    const buttons = Array.from(
+      listRef.current?.querySelectorAll<HTMLButtonElement>('button[data-command-item]') ?? []
+    );
+    if (buttons.length === 0) return;
+
+    event.preventDefault();
+    const currentIndex = buttons.indexOf(document.activeElement as HTMLButtonElement);
+    let nextIndex: number;
+
+    if (event.key === 'Home') {
+      nextIndex = 0;
+    } else if (event.key === 'End') {
+      nextIndex = buttons.length - 1;
+    } else if (event.key === 'ArrowDown') {
+      nextIndex = currentIndex < 0 ? 0 : (currentIndex + 1) % buttons.length;
+    } else {
+      nextIndex = currentIndex <= 0 ? buttons.length - 1 : currentIndex - 1;
+    }
+
+    buttons[nextIndex]?.focus();
+  }
 
   useEffect(() => {
     function handleKeyDown(event: KeyboardEvent) {
@@ -131,6 +157,7 @@ export function CommandPalette() {
         <Dialog.Overlay className="fixed inset-0 z-50 bg-slate-950/50 backdrop-blur-sm" />
         <Dialog.Content
           aria-describedby="command-palette-description"
+          onKeyDown={handleCommandNavigation}
           className="fixed left-1/2 top-20 z-50 w-[calc(100%-2rem)] max-w-lg -translate-x-1/2 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-2xl dark:border-slate-800 dark:bg-slate-900"
         >
           <div className="flex items-center gap-2 border-b border-slate-200 px-4 py-3 dark:border-slate-800">
@@ -156,8 +183,12 @@ export function CommandPalette() {
             Quick navigation and workspace display controls.
           </p>
 
+          <p className="sr-only" role="status" aria-live="polite">
+            {filtered.length} {filtered.length === 1 ? 'command' : 'commands'} available
+          </p>
+
           <ul
-            role="listbox"
+            ref={listRef}
             aria-label="Available commands"
             className="max-h-72 overflow-y-auto p-2 text-sm"
           >
@@ -167,6 +198,7 @@ export function CommandPalette() {
                 <li key={action.id}>
                   <button
                     type="button"
+                    data-command-item
                     onClick={action.run}
                     className="flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-slate-700 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-200 dark:hover:bg-slate-800 dark:hover:text-white"
                   >

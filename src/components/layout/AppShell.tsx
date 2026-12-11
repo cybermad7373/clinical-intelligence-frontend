@@ -43,6 +43,7 @@ export function AppShell({ children }: AppShellProps) {
     setDensity,
     sidebarOpen,
     toggleSidebar,
+    commandPaletteOpen,
     setCommandPaletteOpen,
   } = useAppStore();
 
@@ -155,6 +156,8 @@ export function AppShell({ children }: AppShellProps) {
               type="button"
               onClick={() => setCommandPaletteOpen(true)}
               aria-label="Open command palette: Commands ⌘K"
+              aria-haspopup="dialog"
+              aria-expanded={commandPaletteOpen}
               className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs font-medium text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
             >
               <Command className="h-3.5 w-3.5" aria-hidden="true" />
