@@ -218,7 +218,7 @@ export function AppShell({ children }: AppShellProps) {
           </aside>
         )}
 
-        <main id="main-content" className="min-w-0 flex-1">
+        <main id="main-content" tabIndex={-1} className="min-w-0 flex-1">
           <div className="mb-4 flex flex-wrap items-center justify-between gap-2 md:hidden">
             <nav aria-label="Mobile navigation" className="flex gap-1 overflow-x-auto pb-1">
               {NAV_ITEMS.map(({ to, label }) => (

@@ -1,4 +1,5 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { StrictMode } from 'react';
 import { Link, MemoryRouter } from 'react-router-dom';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { RouteMeta } from '@/app/RouteMeta';
@@ -44,5 +45,20 @@ describe('RouteMeta (FE-4.3)', () => {
     const heading = screen.getByRole('heading', { name: 'Home heading' });
     expect(heading).toHaveAttribute('tabindex', '-1');
     expect(heading).toHaveFocus();
+  });
+
+  it('does not move focus on the initial render when effects run twice in StrictMode', () => {
+    render(
+      <StrictMode>
+        <MemoryRouter initialEntries={['/']}>
+          <RouteMeta />
+          <main id="main-content">
+            <h1>Home heading</h1>
+          </main>
+        </MemoryRouter>
+      </StrictMode>
+    );
+
+    expect(screen.getByRole('heading', { name: 'Home heading' })).not.toHaveFocus();
   });
 });

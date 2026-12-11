@@ -8,13 +8,19 @@ import { getRouteTitle } from '@/app/routeTitles';
  */
 export function RouteMeta() {
   const { pathname } = useLocation();
-  const isFirstRender = useRef(true);
+  const lastPathname = useRef<string | null>(null);
 
   useEffect(() => {
     document.title = getRouteTitle(pathname);
 
-    if (isFirstRender.current) {
-      isFirstRender.current = false;
+    if (lastPathname.current === pathname) {
+      return;
+    }
+
+    const isInitialRoute = lastPathname.current === null;
+    lastPathname.current = pathname;
+
+    if (isInitialRoute) {
       return;
     }
 
